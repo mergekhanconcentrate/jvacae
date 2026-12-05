@@ -1,0 +1,8 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+pit:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DATA_DIR', 'data') }}/curated.duckdb"
+      threads: 2  # 4 hit "Cannot allocate memory" reading staged Parquet on the bind mount (3 of 12 runs, 12-2026)
